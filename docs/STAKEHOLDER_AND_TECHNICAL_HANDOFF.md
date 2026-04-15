@@ -1,10 +1,4 @@
-# Trading Cards — stakeholder summary & technical handoff
-
-This document is written for **management** (what shipped, why it matters) and **engineering** (how it works, how to operate it). You can share the first section as an email or talking points; the rest is reference for implementation and maintenance.
-
----
-
-## 1. Executive summary (for your manager)
+## 1. Executive summary
 
 **What it is:** A **FiveM (CFX)** resource that gives players a **digital trading card** experience: opening packs, collecting cards, and viewing them in a **binder** UI built with **React** inside the game (NUI).
 
@@ -12,7 +6,7 @@ This document is written for **management** (what shipped, why it matters) and *
 
 **Why it matters:** It extends retention and creativity without a separate art pipeline—players supply their own image URLs. The system stays **backward compatible** with existing packs and collections.
 
-**Risks / constraints (be transparent):** Images load from **external URLs** (trust, broken links, inappropriate content policies are server/community decisions). There is a **per-player cap** on how many distinct custom templates they can create (default: 32). **Duplicate custom names** per player are blocked.
+**Risks / constraints:** Images load from **external URLs** . There is a **per-player cap** on how many distinct custom templates they can create (default: 32). **Duplicate custom names** per player are blocked.
 
 **Deliverable:** Code in this repo; persistence in `data/collections.json`; UI built to `html/` from `web/` via Vite.
 
@@ -131,7 +125,7 @@ Top-level shape:
 
 ---
 
-## 7. Frontend (React) — important paths
+## 7. Frontend — important paths
 
 | Path | Role |
 |------|------|
@@ -145,26 +139,9 @@ Build: from `web/`, run **`npm run build`** → output to **`html/`** (see `web/
 
 ---
 
-## 8. Testing (short)
+## 8. Testing
 
 - **Local UI:** `cd web && npm run dev` — mock toolbar can open binder and exercise create flow without a server.
 - **In-game:** `ensure <ResourceName>`; **F7** binder, use **Create card** with a valid `https://` image URL; confirm persistence in `data/collections.json` after restart.
 
 ---
-
-## 9. Suggested roadmap (not implemented)
-
-- File upload / server-hosted images instead of raw URLs.
-- Moderation (blocklist, admin delete, reporting).
-- Theming per server or per season.
-- Optional: custom cards in special packs, trading between players, marketplace.
-
----
-
-## 10. One-paragraph “send to manager” copy (optional paste)
-
-We extended the in-game **Trading Cards** system so players can **create their own cards** with a name, optional description, and an **image URL**, stored server-side and shown in the same **binder** as official cards. Creation is capped per player, duplicate names per player are prevented, and packs still only award **catalog** cards—so existing balance is preserved. The UI includes validation, preview, and clearer form controls for FiveM’s browser. Technical details, events, and data layout are documented in **`docs/STAKEHOLDER_AND_TECHNICAL_HANDOFF.md`** for handoff and audits.
-
----
-
-*Document version: aligned with repo state at time of writing. Update this file when behavior or contracts change.*
